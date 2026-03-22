@@ -1,0 +1,62 @@
+<ion-content>
+  <div class="login-wrapper">
+
+    <!-- Carrusel de fondo -->
+    <div class="carousel-bg">
+      <div
+        *ngFor="let img of images; let i = index"
+        class="carousel-slide"
+        [class.active]="i === currentImageIndex"
+        [style.backgroundImage]="'url(' + img + ')'">
+      </div>
+      <div class="overlay"></div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="login-container">
+      <div class="logo-section">
+        <div class="logo-circle">
+          <span class="logo-icon">🌀</span>
+        </div>
+        <h1 class="risly-title">RISLY</h1>
+        <p class="risly-subtitle">Tu tienda de cabello rizado</p>
+      </div>
+
+      <div class="form-section">
+        <div class="input-group">
+          <label class="input-label">Correo electrónico</label>
+          <ion-item class="custom-input">
+            <ion-input
+              type="email"
+              placeholder="correo@ejemplo.com"
+              [(ngModel)]="email"
+              clearInput>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Contraseña</label>
+          <ion-item class="custom-input">
+            <ion-input
+              type="password"
+              placeholder="••••••••"
+              [(ngModel)]="password"
+              clearInput>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <ion-button expand="block" class="login-btn" (click)="login()">
+          Iniciar sesión
+        </ion-button>
+
+        <div class="register-link">
+          <span class="risly-subtitle">¿No tienes cuenta? </span>
+          <span class="link-text" (click)="goToRegister()">Regístrate</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

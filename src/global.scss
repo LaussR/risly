@@ -1,0 +1,68 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+* {
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+ion-content {
+  --background: #FAF7F2;
+}
+
+ion-toolbar {
+  --background: #4A5240;
+  --color: #ffffff;
+}
+
+ion-item {
+  --background: #ffffff;
+  --color: #1C1C1C;
+  --border-color: #E8E0D5;
+}
+
+ion-input {
+  --color: #1C1C1C;
+  --placeholder-color: #a0a0a0;
+}
+
+ion-searchbar {
+  --background: #ffffff;
+  --color: #1C1C1C;
+  --placeholder-color: #a0a0a0;
+  --border-radius: 12px;
+}
+
+ion-button {
+  --border-radius: 4px;
+  font-family: 'Georgia', serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.risly-title {
+  font-family: 'Georgia', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4A5240;
+  letter-spacing: 4px;
+}
+
+.price-tag {
+  color: #C8963E;
+  font-weight: 700;
+}
+
+ion-card {
+  --background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}

@@ -1,0 +1,180 @@
+<ion-content>
+  <div class="checkout-container">
+
+    <!-- Header -->
+    <div class="checkout-header">
+      <button class="back-btn" (click)="goBack()">← Volver</button>
+      <h2 class="header-title">Pago</h2>
+      <div></div>
+    </div>
+
+    <!-- Pantalla de éxito -->
+    <div class="success-screen" *ngIf="orderSuccess">
+      <div class="success-icon">✅</div>
+      <h2 class="success-title">¡Pedido confirmado!</h2>
+      <p class="success-subtitle">Tu pedido ha sido procesado exitosamente</p>
+      <div class="order-number">
+        <span class="order-label">Número de pedido</span>
+        <span class="order-value">{{ orderNumber }}</span>
+      </div>
+      <p class="success-message">
+        Recibirás una confirmación pronto. ¡Gracias por comprar en RISLY! 🌀
+      </p>
+      <button class="home-btn" (click)="goToHome()">
+        Volver al inicio
+      </button>
+    </div>
+
+    <!-- Formulario de pago -->
+    <div class="checkout-form" *ngIf="!orderSuccess">
+
+      <!-- Resumen del pedido -->
+      <div class="order-summary">
+        <h3 class="section-title">Resumen del pedido</h3>
+        <div class="summary-items">
+          <div class="summary-item" *ngFor="let item of cartItems">
+            <img [src]="item.product.image" class="summary-img"/>
+            <div class="summary-info">
+              <p class="summary-name">{{ item.product.title | slice:0:30 }}...</p>
+              <p class="summary-qty">x{{ item.quantity }}</p>
+            </div>
+            <p class="summary-price">${{ (item.product.price * item.quantity) | number:'1.2-2' }}</p>
+          </div>
+        </div>
+        <div class="summary-total">
+          <span>Total a pagar</span>
+          <span class="total-amount">${{ total | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      <!-- Datos de envío -->
+      <div class="form-section">
+        <h3 class="section-title">📦 Datos de envío</h3>
+
+        <div class="input-group">
+          <label class="input-label">Nombre completo</label>
+          <ion-item class="custom-input">
+            <ion-input
+              type="text"
+              placeholder="Tu nombre completo"
+              [(ngModel)]="fullName">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Dirección</label>
+          <ion-item class="custom-input">
+            <ion-input
+              type="text"
+              placeholder="Calle, número, apartamento"
+              [(ngModel)]="address">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Ciudad</label>
+          <ion-item class="custom-input">
+            <ion-input
+              type="text"
+              placeholder="Ciudad"
+              [(ngModel)]="city">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Teléfono</label>
+          <ion-item class="custom-input">
+            <ion-input
+              type="tel"
+              placeholder="300 000 0000"
+              [(ngModel)]="phone">
+            </ion-input>
+          </ion-item>
+        </div>
+      </div>
+
+      <!-- Datos de pago -->
+      <div class="form-section">
+        <h3 class="section-title">💳 Datos de pago</h3>
+
+        <div class="card-preview">
+          <div class="card-chip">💳</div>
+          <p class="card-number-preview">
+            {{ cardNumber ? (cardNumber | slice:0:4) + ' **** **** ****' : '**** **** **** ****' }}
+          </p>
+          <div class="card-bottom">
+            <span>{{ cardName || 'NOMBRE TITULAR' }}</span>
+            <span>{{ cardExpiry || 'MM/AA' }}</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Número de tarjeta</label>
+          <ion-item class="custom-input">
+            <ion-input
+              type="tel"
+              placeholder="1234 5678 9012 3456"
+              [(ngModel)]="cardNumber"
+              maxlength="16">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Nombre en la tarjeta</label>
+          <ion-item class="custom-input">
+            <ion-input
+              type="text"
+              placeholder="Como aparece en la tarjeta"
+              [(ngModel)]="cardName">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group half">
+            <label class="input-label">Vencimiento</label>
+            <ion-item class="custom-input">
+              <ion-input
+                type="text"
+                placeholder="MM/AA"
+                [(ngModel)]="cardExpiry"
+                maxlength="5">
+              </ion-input>
+            </ion-item>
+          </div>
+          <div class="input-group half">
+            <label class="input-label">CVV</label>
+            <ion-item class="custom-input">
+              <ion-input
+                type="password"
+                placeholder="•••"
+                [(ngModel)]="cardCvv"
+                maxlength="3">
+              </ion-input>
+            </ion-item>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón pagar -->
+      <button
+        class="pay-btn"
+        (click)="processPayment()"
+        [disabled]="isProcessing">
+        <span *ngIf="!isProcessing">
+          Pagar ${{ total | number:'1.2-2' }} 💳
+        </span>
+        <span *ngIf="isProcessing">
+          Procesando pago... ⏳
+        </span>
+      </button>
+
+      <p class="security-note">🔒 Pago simulado seguro — Tus datos están protegidos</p>
+
+    </div>
+  </div>
+</ion-content>

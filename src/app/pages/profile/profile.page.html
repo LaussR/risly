@@ -1,0 +1,111 @@
+<ion-content>
+  <div class="profile-container">
+
+    <!-- Header -->
+    <div class="profile-header">
+      <h2 class="header-title">Mi Perfil</h2>
+      <div class="cart-btn" (click)="goToCart()">
+        <span>🛒</span>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </div>
+    </div>
+
+    <!-- Avatar y nombre -->
+    <div class="profile-hero">
+      <div class="avatar">
+        <span class="avatar-initials">{{ getInitials() }}</span>
+      </div>
+      <h2 class="user-name">{{ user?.name }}</h2>
+      <p class="user-email">{{ user?.email }}</p>
+      <span class="user-badge">🌀 Cliente RISLY</span>
+    </div>
+
+    <!-- Información -->
+    <div class="profile-section">
+      <h3 class="section-title">Información de cuenta</h3>
+
+      <div class="info-card">
+        <div class="info-row">
+          <span class="info-icon">👤</span>
+          <div class="info-content">
+            <span class="info-label">Nombre</span>
+            <span class="info-value">{{ user?.name }}</span>
+          </div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <span class="info-icon">📧</span>
+          <div class="info-content">
+            <span class="info-label">Correo electrónico</span>
+            <span class="info-value">{{ user?.email }}</span>
+          </div>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <span class="info-icon">🔒</span>
+          <div class="info-content">
+            <span class="info-label">Contraseña</span>
+            <span class="info-value">••••••••</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Opciones -->
+    <div class="profile-section">
+      <h3 class="section-title">Opciones</h3>
+
+      <div class="options-card">
+        <div class="option-row" (click)="goToCatalog()">
+          <span class="option-icon">🛍️</span>
+          <span class="option-label">Explorar productos</span>
+          <span class="option-arrow">›</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="option-row" (click)="goToCart()">
+          <span class="option-icon">🛒</span>
+          <span class="option-label">Mi carrito</span>
+          <span class="option-arrow">›</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acerca de -->
+    <div class="profile-section">
+      <div class="about-card">
+        <span class="about-logo">🌀 RISLY</span>
+        <p class="about-text">Tu tienda especializada en productos para cabello rizado y afro en Colombia</p>
+        <span class="about-version">Versión 1.0.0</span>
+      </div>
+    </div>
+
+    <!-- Botón cerrar sesión -->
+    <div class="logout-section">
+      <button class="logout-btn" (click)="logout()">
+        🚪 Cerrar sesión
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <div class="tab-item" (click)="goToHome()">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">Inicio</span>
+    </div>
+    <div class="tab-item" (click)="goToCatalog()">
+      <span class="tab-icon">🛍️</span>
+      <span class="tab-label">Catálogo</span>
+    </div>
+    <div class="tab-item" (click)="goToCart()">
+      <span class="tab-icon">🛒</span>
+      <span class="tab-label">Carrito</span>
+    </div>
+    <div class="tab-item active">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label">Perfil</span>
+    </div>
+  </div>
+
+</ion-content>

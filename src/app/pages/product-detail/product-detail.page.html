@@ -1,0 +1,63 @@
+<ion-content>
+  <div class="detail-container">
+
+    <!-- Header -->
+    <div class="detail-header">
+      <button class="back-btn" (click)="goBack()">← Volver</button>
+      <div class="cart-btn" (click)="goToCart()">
+        <span>🛒</span>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </div>
+    </div>
+
+    <!-- Skeleton -->
+    <div *ngIf="isLoading" class="skeleton-container">
+      <ion-skeleton-text animated style="height: 280px; border-radius: 20px;"></ion-skeleton-text>
+      <ion-skeleton-text animated style="height: 24px; margin-top: 16px;"></ion-skeleton-text>
+      <ion-skeleton-text animated style="height: 18px; width: 40%; margin-top: 8px;"></ion-skeleton-text>
+      <ion-skeleton-text animated style="height: 80px; margin-top: 16px;"></ion-skeleton-text>
+    </div>
+
+    <!-- Detalle del producto -->
+    <div *ngIf="!isLoading && product" class="product-content">
+
+      <!-- Imagen -->
+      <div class="product-image-container">
+        <img [src]="product.image" [alt]="product.title" class="product-image"/>
+      </div>
+
+      <!-- Info -->
+      <div class="product-info">
+        <span class="product-category">{{ product.category }}</span>
+        <h1 class="product-title">{{ product.title }}</h1>
+
+        <!-- Rating -->
+        <div class="rating-row">
+          <span class="stars">⭐ {{ product.rating.rate }}</span>
+          <span class="reviews">({{ product.rating.count }} reseñas)</span>
+        </div>
+
+        <!-- Precio -->
+        <div class="price-row">
+          <span class="product-price">${{ product.price | number:'1.2-2' }}</span>
+        </div>
+
+        <!-- Descripción -->
+        <div class="description-section">
+          <h3 class="section-title">Descripción</h3>
+          <p class="product-description">{{ product.description }}</p>
+        </div>
+
+        <!-- Ingredientes simulados -->
+        <div class="ingredients-section">
+          <h3 class="section-title">Beneficios</h3>
+          <div class="benefits-grid">
+            <div class="benefit-chip">💧 Hidratación</div>
+            <div class="benefit-chip">✨ Brillo</div>
+            <div class="benefit-chip">🌿 Natural</div>
+            <div class="benefit-chip">💪 Fortalece</div>
+          </div>
+        </div>
+
+        <!-- Cantidad -->
+        <div class="quantity-section">

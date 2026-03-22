@@ -1,0 +1,95 @@
+<ion-content>
+  <div class="catalog-container">
+
+    <!-- Header -->
+    <div class="catalog-header">
+      <div class="header-top">
+        <h2 class="header-title">Catálogo</h2>
+        <div class="cart-btn" (click)="goToCart()">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        </div>
+      </div>
+
+      <!-- Buscador -->
+      <ion-searchbar
+        placeholder="Buscar productos..."
+        (ionInput)="onSearch($event)"
+        class="custom-searchbar">
+      </ion-searchbar>
+    </div>
+
+    <!-- Categorías -->
+    <div class="categories-scroll">
+      <div
+        *ngFor="let cat of categories"
+        class="category-chip"
+        [class.active]="cat === selectedCategory"
+        (click)="filterByCategory(cat)">
+        {{ cat | titlecase }}
+      </div>
+    </div>
+
+    <!-- Contador -->
+    <div class="results-count" *ngIf="!isLoading">
+      <span>{{ filteredProducts.length }} productos encontrados</span>
+    </div>
+
+    <!-- Skeleton -->
+    <div class="products-grid" *ngIf="isLoading">
+      <div class="product-card skeleton" *ngFor="let s of [1,2,3,4,5,6]">
+        <ion-skeleton-text animated style="height: 140px; border-radius: 12px;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="height: 16px; margin-top: 8px;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="height: 14px; width: 60%;"></ion-skeleton-text>
+      </div>
+    </div>
+
+    <!-- Productos -->
+    <div class="products-grid" *ngIf="!isLoading">
+      <div
+        class="product-card"
+        *ngFor="let product of filteredProducts"
+        (click)="goToProduct(product.id)">
+        <div class="product-img-container">
+          <img [src]="product.image" [alt]="product.title" class="product-img"/>
+          <span class="product-category">{{ product.category }}</span>
+        </div>
+        <div class="product-info">
+          <p class="product-name">{{ product.title | slice:0:35 }}...</p>
+          <div class="product-footer">
+            <p class="product-price">${{ product.price | number:'1.2-2' }}</p>
+            <button class="add-btn" (click)="addToCart(product, $event)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sin resultados -->
+    <div class="empty-state" *ngIf="!isLoading && filteredProducts.length === 0">
+      <span class="empty-icon">🔍</span>
+      <p>No se encontraron productos</p>
+    </div>
+
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <div class="tab-item" (click)="goToHome()">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">Inicio</span>
+    </div>
+    <div class="tab-item active">
+      <span class="tab-icon">🛍️</span>
+      <span class="tab-label">Catálogo</span>
+    </div>
+    <div class="tab-item" (click)="goToCart()">
+      <span class="tab-icon">🛒</span>
+      <span class="tab-label">Carrito</span>
+    </div>
+    <div class="tab-item" (click)="goToProfile()">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label">Perfil</span>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,71 @@
+<ion-content>
+  <div class="cart-container">
+
+    <!-- Header -->
+    <div class="cart-header">
+      <h2 class="header-title">Mi Carrito</h2>
+      <button class="clear-btn" *ngIf="cartItems.length > 0" (click)="clearCart()">
+        🗑️ Vaciar
+      </button>
+    </div>
+
+    <!-- Carrito vacío -->
+    <div class="empty-cart" *ngIf="cartItems.length === 0">
+      <span class="empty-icon">🛒</span>
+      <h3>Tu carrito está vacío</h3>
+      <p>Agrega productos desde el catálogo</p>
+      <button class="shop-btn" (click)="goToCatalog()">
+        Ir al catálogo
+      </button>
+    </div>
+
+    <!-- Lista de productos -->
+    <div class="cart-items" *ngIf="cartItems.length > 0">
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <div class="item-image-container">
+          <img [src]="item.product.image" [alt]="item.product.title" class="item-image"/>
+        </div>
+        <div class="item-info">
+          <p class="item-name">{{ item.product.title | slice:0:40 }}...</p>
+          <p class="item-price">${{ item.product.price | number:'1.2-2' }}</p>
+          <div class="quantity-control">
+            <button class="qty-btn" (click)="decreaseQuantity(item.product.id)">−</button>
+            <span class="qty-value">{{ item.quantity }}</span>
+            <button class="qty-btn" (click)="increaseQuantity(item.product.id)">+</button>
+          </div>
+        </div>
+        <div class="item-actions">
+          <p class="item-total">${{ (item.product.price * item.quantity) | number:'1.2-2' }}</p>
+          <button class="remove-btn" (click)="removeItem(item.product.id)">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="cart-summary" *ngIf="cartItems.length > 0">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>${{ total | number:'1.2-2' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Envío</span>
+        <span class="free-shipping">Gratis</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <span class="total-price">${{ total | number:'1.2-2' }}</span>
+      </div>
+      <button class="checkout-btn" (click)="goToCheckout()">
+        Proceder al pago 💳
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <div class="tab-item" (click)="goToHome()">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">Inicio</span>
+    </div>
